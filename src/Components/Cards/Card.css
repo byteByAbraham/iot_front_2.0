@@ -1,0 +1,164 @@
+/* Estilos minimalistas para las tarjetas IoT */
+.iot-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+  width: 100%;
+  height: 100%;
+  min-height: 120px;
+  transition: all 0.3s var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+/* Efecto de gradiente sutil en las tarjetas */
+.iot-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Línea de acento en el borde superior */
+.iot-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-teal), transparent);
+  opacity: 0.7;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  transform: scaleX(0.3);
+  transform-origin: left;
+}
+
+.iot-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md), 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.iot-card:hover::before {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.iot-card-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 0.75rem;
+  text-align: center;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  position: relative;
+  z-index: 2;
+}
+
+.iot-card-value {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+.iot-card-number {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1;
+  letter-spacing: -1px;
+  background: linear-gradient(to right, var(--text-primary), var(--accent-teal));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-fill-color: transparent;
+}
+
+.iot-card-unit {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-left: 0.25rem;
+  opacity: 0.9;
+}
+
+.iot-card-icon {
+  font-size: 3rem;
+  line-height: 1;
+  margin-top: 0.5rem;
+  animation: float 3s ease-in-out infinite;
+  filter: drop-shadow(0 5px 15px rgba(13, 211, 224, 0.3));
+  position: relative;
+  z-index: 2;
+}
+
+/* Estilos responsivos */
+@media (max-width: 1200px) {
+  .iot-card {
+    padding: 1.25rem;
+    min-height: 110px;
+  }
+  
+  .iot-card-number {
+    font-size: 2.25rem;
+  }
+  
+  .iot-card-icon {
+    font-size: 2.75rem;
+  }
+}
+
+@media (max-width: 992px) {
+  .iot-card {
+    padding: 1.25rem;
+    min-height: 100px;
+  }
+}
+
+@media (max-width: 768px) {
+  .iot-card {
+    padding: 1rem;
+    min-height: 90px;
+  }
+  
+  .iot-card-number {
+    font-size: 2rem;
+  }
+  
+  .iot-card-icon {
+    font-size: 2.5rem;
+  }
+  
+  .iot-card-title {
+    margin-bottom: 0.5rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .iot-card {
+    padding: 1rem;
+    min-height: 100px;
+  }
+  
+  .iot-card-number {
+    font-size: 1.75rem;
+  }
+  
+  .iot-card-icon {
+    font-size: 2.25rem;
+  }
+}

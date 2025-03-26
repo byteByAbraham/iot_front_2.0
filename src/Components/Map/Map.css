@@ -1,0 +1,144 @@
+/* Estilos para el componente de mapa */
+.iot-map {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-subtle);
+  position: relative;
+}
+
+
+/* Asegurarse de que el mapa ocupe todo el espacio disponible */
+#map {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Efecto de borde brillante */
+.iot-map::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px var(--border-subtle), 
+              inset 0 0 0 2px rgba(13, 211, 224, 0.1);
+  border-radius: var(--radius-lg);
+  z-index: 10;
+}
+
+/* Overlay para dar un tono al mapa que combine con el tema */
+.iot-map::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(13, 211, 224, 0.05), transparent);
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0.7;
+}
+
+/* Estilos para los controles del mapa */
+.mapboxgl-ctrl-bottom-left,
+.mapboxgl-ctrl-bottom-right {
+  display: none;
+}
+
+.mapboxgl-popup {
+  max-width: 220px;
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.2));
+}
+
+.mapboxgl-popup-content {
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-md);
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  position: relative;
+}
+
+.mapboxgl-popup-content::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(to right, var(--accent-teal), transparent);
+}
+
+.mapboxgl-popup-close-button {
+  color: var(--text-secondary);
+  font-size: 1.25rem;
+  padding: 0.25rem;
+  transition: color 0.2s ease;
+}
+
+.mapboxgl-popup-close-button:hover {
+  color: var(--accent-teal);
+  background: none;
+}
+
+/* Estilos para los marcadores */
+.mapboxgl-marker {
+  cursor: pointer;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.2));
+  transition: filter 0.3s ease;
+}
+
+.mapboxgl-marker svg {
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.mapboxgl-marker:hover {
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.3));
+}
+
+.mapboxgl-marker:hover svg {
+  transform: scale(1.2) translateY(-5px);
+  filter: drop-shadow(0 0 8px rgba(13, 211, 224, 0.6));
+}
+
+/* Asegurar que el contenedor del mapa tenga el tamaño adecuado */
+.mapboxgl-canvas-container,
+.mapboxgl-canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+
+/* Estilo para los controles de zoom */
+.mapboxgl-ctrl-group {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.mapboxgl-ctrl-group button {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  border: none;
+  width: 30px;
+  height: 30px;
+}
+
+.mapboxgl-ctrl-group button:hover {
+  background-color: rgba(13, 211, 224, 0.1);
+}
+
+.mapboxgl-ctrl-group button span {
+  filter: invert(1);
+}

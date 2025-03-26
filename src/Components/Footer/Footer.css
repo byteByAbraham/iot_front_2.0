@@ -1,0 +1,76 @@
+.footer-container {
+  background-color: var(--bg-card);
+  color: var(--text-secondary);
+  text-align: center;
+  padding: 1.25rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
+  position: relative;
+  z-index: 20;
+}
+
+/* Efecto de borde superior con gradiente */
+.footer-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(to right, 
+    transparent, 
+    rgba(13, 211, 224, 0.2), 
+    rgba(13, 211, 224, 0.4), 
+    rgba(13, 211, 224, 0.2), 
+    transparent
+  );
+}
+
+/* Efecto de sombra sutil */
+.footer-container::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 10px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.1), transparent);
+  pointer-events: none;
+}
+
+/* Estilo para el texto del footer */
+.footer-container span {
+  position: relative;
+  display: inline-block;
+}
+
+.footer-container span::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 1px;
+  background-color: var(--accent-teal);
+  opacity: 0.5;
+  transition: width 0.3s ease;
+}
+
+.footer-container:hover span::after {
+  width: 50px;
+  opacity: 0.7;
+}
+
+@media (max-width: 768px) {
+  .footer-container {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-container {
+    padding: 0.75rem;
+    font-size: 0.75rem;
+  }
+}

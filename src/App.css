@@ -1,0 +1,114 @@
+/* Variables globales para la aplicación - Tema Oscuro Minimalista con Elementos Visuales */
+:root {
+  /* Paleta de colores oscura y minimalista */
+  --bg-dark: #0c1220;            /* Fondo principal azul muy oscuro */
+  --bg-card: #1a2332;            /* Fondo de tarjetas */
+  --bg-input: #2a3446;           /* Fondo de inputs */
+  
+  /* Acentos de color vibrantes */
+  --accent-blue: #4d7cfe;        /* Azul vibrante para login */
+  --accent-blue-hover: #5a89ff;  /* Azul al hacer hover */
+  --accent-teal: #0dd3e0;        /* Turquesa para register */
+  --accent-teal-hover: #20e0ed;  /* Turquesa al hacer hover */
+  
+  /* Colores de texto */
+  --text-primary: #f8fafc;       /* Texto principal claro */
+  --text-secondary: #a0aec0;     /* Texto secundario */
+  --text-muted: #718096;         /* Texto atenuado */
+  
+  /* Colores de borde */
+  --border-subtle: rgba(255, 255, 255, 0.05);  /* Borde sutil */
+  --border-focus: rgba(77, 124, 254, 0.5);     /* Borde al enfocar */
+  
+  /* Colores de estado */
+  --error: #ef4444;              /* Error */
+  --success: #10b981;            /* Éxito */
+  
+  /* Sombras */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+  
+  /* Bordes redondeados */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+  
+  /* Transiciones */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s ease;
+}
+
+/* Estilos globales */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', 'Roboto', sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100%;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Estilos para dispositivos móviles */
+@media (max-width: 480px) {
+  :root {
+    --radius-md: 6px;
+    --radius-lg: 10px;
+  }
+}
+
+/* Estilos para el layout principal */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-content {
+  display: flex;
+  flex: 1;
+}
+
+.content-area {
+  flex: 1;
+  padding: 1.5rem;
+  overflow-y: auto;
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    flex-direction: column;
+  }
+  
+  .sidebar-container {
+    width: 100%;
+    height: auto;
+  }
+  
+  .content-area {
+    padding: 1rem;
+  }
+}

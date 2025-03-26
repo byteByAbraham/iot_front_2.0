@@ -1,0 +1,218 @@
+/* Estilos para el Dashboard */
+.dashboard-container {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--bg-dark);
+  position: relative;
+}
+
+.dashboard-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+.dashboard-content {
+  flex: 1;
+  padding: 1.5rem;
+  overflow-y: auto;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 58% 42%;
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  height: calc(100vh - 180px);
+}
+
+.dashboard-map-container {
+  width: 100%;
+  height: 100%;
+  max-height: 450px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.dashboard-map-container:hover {
+  box-shadow: var(--shadow-md), 0 0 20px rgba(13, 211, 224, 0.1);
+  transform: translateY(-2px);
+}
+
+.dashboard-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 1.25rem;
+  width: 100%;
+  height: 100%;
+  max-height: 450px;
+}
+
+/* Efecto de gradiente sutil en el fondo */
+.dashboard-main::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at top right, rgba(13, 211, 224, 0.05), transparent 60%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Media queries para responsividad */
+@media (max-width: 1400px) {
+  .dashboard-grid {
+    grid-template-columns: 55% 45%;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 1200px) {
+  .dashboard-grid {
+    grid-template-columns: 52% 48%;
+    gap: 1.25rem;
+  }
+  
+  .dashboard-content {
+    padding: 1.25rem;
+  }
+}
+
+@media (max-width: 992px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    height: auto;
+    gap: 1.5rem;
+  }
+  
+  .dashboard-map-container {
+    height: 400px;
+  }
+  
+  .dashboard-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    max-height: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-container {
+    flex-direction: column;
+  }
+  
+  .dashboard-content {
+    padding: 1rem;
+  }
+  
+  .dashboard-grid {
+    gap: 1rem;
+  }
+  
+  .dashboard-map-container {
+    height: 350px;
+  }
+  
+  .dashboard-cards-grid {
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .dashboard-content {
+    padding: 0.75rem;
+  }
+  
+  .dashboard-grid {
+    gap: 0.75rem;
+  }
+  
+  .dashboard-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  
+  .dashboard-map-container {
+    height: 300px;
+  }
+}
+
+
+/* Loading states */
+.dashboard-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+.loading-spinner {
+  border: 5px solid #f3f3f3;
+  border-top: 5px solid #3498db;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Error states */
+.dashboard-error {
+  padding: 20px;
+  text-align: center;
+  color: #e74c3c;
+}
+
+.dashboard-error button {
+  margin-top: 15px;
+  padding: 8px 16px;
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Cards */
+.iot-card.loading {
+  opacity: 0.7;
+}
+
+.iot-card-loading {
+  width: 60%;
+  height: 24px;
+  background-color: #eee;
+  margin: 10px auto;
+  border-radius: 4px;
+}
+
+.iot-card-error {
+  color: #e74c3c;
+  text-align: center;
+}
+
+/* Status */
+.dashboard-status {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 0.9rem;
+  color: #666;
+}

@@ -1,0 +1,221 @@
+/* Estilos mejorados para el Register */
+.register-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    max-width: 400px;
+    width: 90%;
+    margin: 60px auto;
+    padding: 2.5rem;
+    background-color: var(--bg-card);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    animation: fadeIn 0.5s ease-out;
+    position: relative;
+    /* Eliminado el efecto hover como solicitaste */
+  }
+  
+  /* Logo IoT - Línea de pulso */
+  .register-logo {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 1.5rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230dd3e0' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 12h-4l-3 9L9 3l-3 9H2'%3E%3C/path%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  .register-title {
+    color: var(--text-primary);
+    margin-bottom: 2rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-align: center;
+    position: relative;
+  }
+  
+  .register-title::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 2px;
+    background: var(--accent-teal);
+    margin: 0.5rem auto 0;
+    border-radius: var(--radius-full);
+  }
+  
+  .register-form {
+    width: 100%;
+  }
+  
+  .register-form-group {
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+  
+  .register-form-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+    font-size: 0.875rem;
+  }
+  
+  .register-form-input {
+    width: 100%;
+    padding: 0.75rem 1rem 0.75rem 2.5rem;
+    background-color: var(--bg-input);
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    font-size: 0.95rem;
+    transition: all var(--transition-normal);
+  }
+  
+  /* Iconos para los campos de formulario */
+  .register-form-group::before {
+    content: '';
+    position: absolute;
+    left: 12px;
+    top: 38px;
+    width: 20px;
+    height: 20px;
+    background-repeat: no-repeat;
+    background-position: center;
+    z-index: 2;
+    opacity: 0.7;
+    transition: opacity var(--transition-fast);
+  }
+  
+  .register-form-group:nth-of-type(1)::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a0aec0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z'%3E%3C/path%3E%3Cpolyline points='22,6 12,13 2,6'%3E%3C/polyline%3E%3C/svg%3E");
+  }
+  
+  .register-form-group:nth-of-type(2)::before, 
+  .register-form-group:nth-of-type(3)::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a0aec0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='11' width='18' height='11' rx='2' ry='2'%3E%3C/rect%3E%3Cpath d='M7 11V7a5 5 0 0 1 10 0v4'%3E%3C/path%3E%3C/svg%3E");
+  }
+  
+  .register-form-input:focus {
+    outline: none;
+    border-color: var(--accent-teal);
+    box-shadow: 0 0 0 2px rgba(13, 211, 224, 0.25);
+  }
+  
+  .register-form-group:focus-within .register-form-label {
+    color: var(--accent-teal);
+  }
+  
+  .register-form-group:focus-within::before {
+    opacity: 1;
+  }
+  
+  .register-submit-btn {
+    width: 100%;
+    padding: 0.75rem;
+    margin-top: 0.5rem;
+    background-color: var(--accent-teal);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+  }
+  
+  .register-submit-btn:hover {
+    background-color: var(--accent-teal-hover);
+  }
+  
+  .register-error-message {
+    color: var(--error);
+    font-size: 0.85rem;
+    margin-top: 1rem;
+    padding: 0.75rem 0.75rem 0.75rem 2.5rem;
+    border-radius: var(--radius-sm);
+    background-color: rgba(239, 68, 68, 0.1);
+    text-align: left;
+    width: 100%;
+    border-left: 3px solid var(--error);
+    position: relative;
+  }
+  
+  /* Icono de error */
+  .register-error-message::before {
+    content: '';
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ef4444' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'%3E%3C/circle%3E%3Cline x1='12' y1='8' x2='12' y2='12'%3E%3C/line%3E%3Cline x1='12' y1='16' x2='12.01' y2='16'%3E%3C/line%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+  
+  .register-success-message {
+    color: var(--success);
+    font-size: 0.85rem;
+    margin-top: 1rem;
+    padding: 0.75rem 0.75rem 0.75rem 2.5rem;
+    border-radius: var(--radius-sm);
+    background-color: rgba(16, 185, 129, 0.1);
+    text-align: left;
+    width: 100%;
+    border-left: 3px solid var(--success);
+    position: relative;
+  }
+  
+  /* Icono de éxito */
+  .register-success-message::before {
+    content: '';
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310b981' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 11.08V12a10 10 0 1 1-5.93-9.14'%3E%3C/path%3E%3Cpolyline points='22 4 12 14.01 9 11.01'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+  
+  .register-redirect-text {
+    margin-top: 1.5rem;
+    color: var(--text-muted);
+    text-align: center;
+    font-size: 0.9rem;
+  }
+  
+  .register-redirect-link {
+    color: var(--accent-teal);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color var(--transition-fast);
+  }
+  
+  .register-redirect-link:hover {
+    color: var(--accent-teal-hover);
+    text-decoration: underline;
+  }
+  
+  /* Estilos responsivos */
+  @media (max-width: 480px) {
+    .register-container {
+      padding: 2rem 1.5rem;
+      margin: 40px auto;
+    }
+    
+    .register-title {
+      font-size: 1.4rem;
+    }
+    
+    .register-logo {
+      width: 50px;
+      height: 50px;
+    }
+  }
