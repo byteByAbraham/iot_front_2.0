@@ -9,31 +9,57 @@ const api = axios.create({
     },
 });
 
-export const register = async (email: string, password: string) => {
+api.interceptors.request.use(
+    (config) => {
+      const token = localStorage.getItem("token")
+      if (token) {
+        config.headers.Authorization = `Bearer ${token}`
+      }
+      return config
+    },
+    (error) => {
+      return Promise.reject(error)
+    },
+  )
+  
+  // Interceptor para manejar errores de autenticación
+  api.interceptors.response.use(
+    (response) => response,
+    (error) => {
+      if (error.response && error.response.status === 401) {
+        // Si recibimos un 401 (no autorizado), limpiar el token y redirigir al login
+        localStorage.removeItem("token")
+        window.location.href = "/"
+      }
+      return Promise.reject(error)
+    },
+  )
+  
+  export const register = async (email: string, password: string) => {
     try {
-        const response = await api.post('/auth/register', {
-            email,
-            password,
-        });
-        return response.data;
+      const response = await api.post("/auth/register", {
+        email,
+        password,
+      })
+      return response.data
     } catch (error) {
-        console.error('Error en el registro:', error);
-        throw error;
+      console.error("Error en el registro:", error)
+      throw error
     }
-};
-
-export const login = async (email: string, password: string) => {
+  }
+  
+  export const login = async (email: string, password: string) => {
     try {
-        const response = await api.post('/auth/login', {
-            email,
-            password,
-        });
-        return response.data;
+      const response = await api.post("/auth/login", {
+        email,
+        password,
+      })
+      return response.data
     } catch (error) {
-        console.error('Error en el login:', error);
-        throw error;
+      console.error("Error en el login:", error)
+      throw error
     }
-};
+  }
 
 export const getParcelas = async () => {
     try {

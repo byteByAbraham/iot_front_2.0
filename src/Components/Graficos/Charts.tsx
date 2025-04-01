@@ -1,71 +1,127 @@
-import React, { useRef, useEffect, useState } from 'react';
-import { Line, Bar, Pie } from 'react-chartjs-2';
-import { Chart as ChartJS, CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend, ArcElement } from 'chart.js';
+import { Line, Bar, Radar } from "react-chartjs-2"
+import {
+  Chart as ChartJS,
+  CategoryScale,
+  LinearScale,
+  PointElement,
+  LineElement,
+  BarElement,
+  RadialLinearScale,
+  Title,
+  Tooltip,
+  Legend,
+  Filler,
+} from "chart.js"
 
-ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend, ArcElement);
+ChartJS.register(
+  CategoryScale,
+  LinearScale,
+  PointElement,
+  LineElement,
+  BarElement,
+  RadialLinearScale,
+  Title,
+  Tooltip,
+  Legend,
+  Filler,
+)
 
-interface ChartProps {
-  data: any;
+const chartOptions = {
+  responsive: true,
+  maintainAspectRatio: false,
+  plugins: {
+    legend: {
+      display: false,
+    },
+    tooltip: {
+      backgroundColor: "rgba(0, 0, 0, 0.8)",
+      titleFont: {
+        size: 14,
+        weight: "bold",
+      },
+      bodyFont: {
+        size: 12,
+      },
+      padding: 12,
+      usePointStyle: true,
+    },
+  },
+  scales: {
+    x: {
+      grid: {
+        display: false,
+      },
+      ticks: {
+        color: "#6c757d",
+      },
+    },
+    y: {
+      grid: {
+        color: "rgba(0, 0, 0, 0.05)",
+      },
+      ticks: {
+        color: "#6c757d",
+      },
+    },
+  },
 }
 
-const Charts: React.FC<ChartProps> = ({ data }) => {
-  const [chartKey, setChartKey] = useState(0); 
-
-  useEffect(() => {
-    setChartKey(prevKey => prevKey + 1); 
-  }, [data]);
-
-  const barData = {
-    labels: data.labels,
-    datasets: [
-      {
-        label: 'Lecturas',
-        data: data.barData,
-        backgroundColor: 'rgba(75, 192, 192, 0.2)',
-        borderColor: 'rgba(75, 192, 192, 1)',
-        borderWidth: 1,
+const radarOptions = {
+  responsive: true,
+  maintainAspectRatio: false,
+  plugins: {
+    legend: {
+      position: "top" as const,
+      display: true,
+      labels: {
+        boxWidth: 12,
+        padding: 20,
+        usePointStyle: true,
+        pointStyle: "circle",
+        color: "#495057",
       },
-    ],
-  };
-
-  const lineData = {
-    labels: data.labels,
-    datasets: [
-      {
-        label: 'Temperatura',
-        data: data.lineData,
-        borderColor: 'rgba(75, 192, 192, 1)',
-        tension: 0.1,
+    },
+    tooltip: {
+      backgroundColor: "rgba(0, 0, 0, 0.8)",
+      titleFont: {
+        size: 14,
+        weight: "bold",
       },
-    ],
-  };
-
-  const pieData = {
-    labels: data.pieLabels,
-    datasets: [
-      {
-        data: data.pieData,
-        backgroundColor: ['#FF6384', '#36A2EB', '#FFCE56'],
+      bodyFont: {
+        size: 12,
       },
-    ],
-  };
+      padding: 12,
+      usePointStyle: true,
+    },
+  },
+  scales: {
+    r: {
+      angleLines: {
+        color: "rgba(0, 0, 0, 0.1)",
+      },
+      grid: {
+        color: "rgba(0, 0, 0, 0.1)",
+      },
+      pointLabels: {
+        color: "#495057",
+        font: {
+          size: 12,
+        },
+      },
+      ticks: {
+        backdropColor: "transparent",
+        color: "#6c757d",
+      },
+    },
+  },
+}
 
-  return (
-    <div className="charts-container">
-      <div className="chart">
-        <h3>Gráfico de Barras</h3>
-        <Bar key={chartKey} data={barData} />
-      </div>
-      <div className="chart">
-        <h3>Gráfico de Líneas</h3>
-        <Line key={chartKey} data={lineData} />
-      </div>
-      <div className="chart">
-        <h3>Gráfico de Pastel</h3>
-        <Pie key={chartKey} data={pieData} />
-      </div>
-    </div>
-  );
-};
+export const LineChart = ({ data }: { data: any }) => <Line options={chartOptions} data={data} />
 
-export default Charts;
+export const BarChart = ({ data }: { data: any }) => <Bar options={chartOptions} data={data} />
+
+export const RadarChart = ({ data }: { data: any }) => <Radar options={radarOptions} data={data} />
+
+const CombinedCharts = { Line: LineChart, Bar: BarChart, Radar: RadarChart }
+export default CombinedCharts
+

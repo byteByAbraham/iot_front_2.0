@@ -1,9 +1,16 @@
 /* Estilos para el Dashboard */
+/* Añado estilos para ocultar la barra de desplazamiento */
 .dashboard-container {
   display: flex;
   min-height: 100vh;
   background-color: var(--bg-dark);
   position: relative;
+  scrollbar-width: none; /* Para Firefox */
+  -ms-overflow-style: none; /* Para Internet Explorer y Edge */
+}
+
+.dashboard-container::-webkit-scrollbar {
+  display: none; /* Para Chrome, Safari y Opera */
 }
 
 .dashboard-main {
@@ -12,7 +19,13 @@
   flex-direction: column;
   min-height: 100vh;
   position: relative;
-  z-index: 1;
+  z-index: var(--z-base);
+  scrollbar-width: none; /* Para Firefox */
+  -ms-overflow-style: none; /* Para Internet Explorer y Edge */
+}
+
+.dashboard-main::-webkit-scrollbar {
+  display: none; /* Para Chrome, Safari y Opera */
 }
 
 .dashboard-content {
@@ -20,13 +33,70 @@
   padding: 1.5rem;
   overflow-y: auto;
   animation: fadeIn 0.5s ease-out;
+  scrollbar-width: none; /* Para Firefox */
+  -ms-overflow-style: none; /* Para Internet Explorer y Edge */
+}
+
+.dashboard-content::-webkit-scrollbar {
+  display: none; /* Para Chrome, Safari y Opera */
+}
+
+/* Resto del CSS se mantiene igual */
+
+/* Estilos para el título y subtítulo */
+.dashboard-header {
+  margin-bottom: 2rem;
+  padding: 0 0 1rem 0;
+}
+
+.dashboard-title {
+  font-size: 2.5rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 0.5rem;
+  position: relative;
+}
+
+.dashboard-title::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(to right, #0dd3e0, transparent);
+  border-radius: 3px;
+}
+
+.dashboard-description {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1.1rem;
+  margin-top: 1rem;
+}
+
+.dashboard-subtitle {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dashboard-online-indicator {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background-color: var(--success);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
 }
 
 .dashboard-grid {
   display: grid;
   grid-template-columns: 58% 42%;
   gap: 1.5rem;
-  max-width: 1200px;
+  max-width: 1400px;
   margin: 0 auto;
   width: 100%;
   height: calc(100vh - 180px);
@@ -59,6 +129,22 @@
   max-height: 450px;
 }
 
+/* Información de actualización */
+.dashboard-update-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  text-align: right;
+}
+
+.dashboard-last-update,
+.dashboard-data-recorded {
+  margin-bottom: 0.25rem;
+}
+
 /* Efecto de gradiente sutil en el fondo */
 .dashboard-main::before {
   content: '';
@@ -70,6 +156,67 @@
   background: radial-gradient(circle at top right, rgba(13, 211, 224, 0.05), transparent 60%);
   pointer-events: none;
   z-index: -1;
+}
+
+/* Estados de carga y error */
+.dashboard-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+.loading-spinner {
+  border: 5px solid rgba(13, 211, 224, 0.1);
+  border-top: 5px solid var(--accent-teal);
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20px;
+}
+
+.dashboard-error {
+  padding: 2rem;
+  text-align: center;
+  color: var(--error);
+  max-width: 500px;
+  margin: 0 auto;
+  background-color: rgba(239, 68, 68, 0.1);
+  border-radius: var(--radius-lg);
+  border-left: 4px solid var(--error);
+}
+
+.dashboard-error-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.dashboard-error-message {
+  margin-bottom: 1.5rem;
+  color: var(--text-secondary);
+}
+
+.dashboard-error-button {
+  padding: 0.75rem 1.5rem;
+  background-color: var(--error);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.dashboard-error-button:hover {
+  background-color: #e63946;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
 
 /* Media queries para responsividad */
@@ -89,6 +236,10 @@
   .dashboard-content {
     padding: 1.25rem;
   }
+  
+  .dashboard-title {
+    font-size: 2.2rem;
+  }
 }
 
 @media (max-width: 992px) {
@@ -105,6 +256,10 @@
   .dashboard-cards-grid {
     grid-template-columns: repeat(2, 1fr);
     max-height: none;
+  }
+  
+  .dashboard-title {
+    font-size: 2rem;
   }
 }
 
@@ -128,6 +283,14 @@
   .dashboard-cards-grid {
     gap: 1rem;
   }
+  
+  .dashboard-title {
+    font-size: 1.8rem;
+  }
+  
+  .dashboard-description {
+    font-size: 1rem;
+  }
 }
 
 @media (max-width: 576px) {
@@ -147,72 +310,17 @@
   .dashboard-map-container {
     height: 300px;
   }
-}
-
-
-/* Loading states */
-.dashboard-loading {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  height: 100vh;
-}
-
-.loading-spinner {
-  border: 5px solid #f3f3f3;
-  border-top: 5px solid #3498db;
-  border-radius: 50%;
-  width: 50px;
-  height: 50px;
-  animation: spin 1s linear infinite;
-  margin-bottom: 20px;
-}
-
-@keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-}
-
-/* Error states */
-.dashboard-error {
-  padding: 20px;
-  text-align: center;
-  color: #e74c3c;
-}
-
-.dashboard-error button {
-  margin-top: 15px;
-  padding: 8px 16px;
-  background-color: #e74c3c;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-}
-
-/* Cards */
-.iot-card.loading {
-  opacity: 0.7;
-}
-
-.iot-card-loading {
-  width: 60%;
-  height: 24px;
-  background-color: #eee;
-  margin: 10px auto;
-  border-radius: 4px;
-}
-
-.iot-card-error {
-  color: #e74c3c;
-  text-align: center;
-}
-
-/* Status */
-.dashboard-status {
-  text-align: center;
-  margin-top: 20px;
-  font-size: 0.9rem;
-  color: #666;
-}
+  
+  .dashboard-update-info {
+    align-items: flex-start;
+    text-align: left;
+  }
+  
+  .dashboard-title {
+    font-size: 1.6rem;
+  }
+  
+  .dashboard-description {
+    font-size: 0.9rem;
+  }
+} 

@@ -15,6 +15,7 @@
   position: relative;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.03);
+  z-index: var(--z-base);
 }
 
 /* Efecto de gradiente sutil en las tarjetas */
@@ -104,6 +105,24 @@
   filter: drop-shadow(0 5px 15px rgba(13, 211, 224, 0.3));
   position: relative;
   z-index: 2;
+}
+
+/* Estados de la tarjeta */
+.iot-card.loading .iot-card-number,
+.iot-card.loading .iot-card-icon {
+  animation: pulse 1.5s infinite;
+}
+
+.iot-card.error::before {
+  background: linear-gradient(90deg, var(--error), transparent);
+}
+
+.iot-card.error .iot-card-number {
+  background: linear-gradient(to right, var(--text-primary), var(--error));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-fill-color: transparent;
 }
 
 /* Estilos responsivos */

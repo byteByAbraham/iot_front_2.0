@@ -1,3 +1,4 @@
+/* Estilos para el Footer */
 .footer-container {
   background-color: var(--bg-card);
   color: var(--text-secondary);
@@ -6,7 +7,7 @@
   font-size: 0.8rem;
   letter-spacing: 0.5px;
   position: relative;
-  z-index: 20;
+  z-index: var(--z-sticky);
 }
 
 /* Efecto de borde superior con gradiente */
@@ -39,12 +40,12 @@
 }
 
 /* Estilo para el texto del footer */
-.footer-container span {
+.footer-text {
   position: relative;
   display: inline-block;
 }
 
-.footer-container span::after {
+.footer-text::after {
   content: '';
   position: absolute;
   bottom: -5px;
@@ -57,11 +58,38 @@
   transition: width 0.3s ease;
 }
 
-.footer-container:hover span::after {
+.footer-container:hover .footer-text::after {
   width: 50px;
   opacity: 0.7;
 }
 
+/* Enlaces en el footer */
+.footer-link {
+  color: var(--accent-teal);
+  transition: color var(--transition-fast);
+  position: relative;
+}
+
+.footer-link:hover {
+  color: var(--accent-teal-hover);
+}
+
+.footer-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background-color: var(--accent-teal-hover);
+  transition: width var(--transition-normal);
+}
+
+.footer-link:hover::after {
+  width: 100%;
+}
+
+/* Responsive */
 @media (max-width: 768px) {
   .footer-container {
     padding: 1rem;
