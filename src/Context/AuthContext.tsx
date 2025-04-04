@@ -15,7 +15,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false)
   const [isInitialized, setIsInitialized] = useState<boolean>(false)
 
-  // Verificar token al cargar la aplicación
   useEffect(() => {
     const checkAuth = () => {
       const token = localStorage.getItem("token")
@@ -25,7 +24,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     checkAuth()
 
-    // Escuchar cambios en localStorage (por si se modifica en otra pestaña)
     window.addEventListener("storage", checkAuth)
 
     return () => {
@@ -44,7 +42,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     window.location.href = "/"
   }
 
-  // Mostrar un loader mientras se inicializa
   if (!isInitialized) {
     return (
       <div style={{ display: "flex", justifyContent: "center", alignItems: "center", height: "100vh" }}>
