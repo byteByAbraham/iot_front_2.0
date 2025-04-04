@@ -17,14 +17,11 @@ interface HistoricalData {
   fecha: string
 }
 
-type FilterPeriod = "all" | "week" | "day"
-
 const StatisticsPage = () => {
   const [historicalData, setHistoricalData] = useState<HistoricalData[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [lastUpdate, setLastUpdate] = useState<string>("")
-  const [filterPeriod, setFilterPeriod] = useState<FilterPeriod>("day")
 
   useEffect(() => {
     const fetchHistoricalData = async () => {
@@ -48,31 +45,6 @@ const StatisticsPage = () => {
     return () => clearInterval(interval)
   }, [])
 
-  const filterDataByPeriod = (data: HistoricalData[]): HistoricalData[] => {
-    if (filterPeriod === "all") return data
-
-    const now = new Date()
-
-    if (filterPeriod === "week") {
-      // Establecer fecha de inicio a 7 días atrás
-      const startDate = new Date()
-      startDate.setDate(now.getDate() - 7)
-      return data.filter((item) => new Date(item.fecha) >= startDate)
-    } else if (filterPeriod === "day") {
-      // Filtrar solo por el día actual
-      return data.filter((item) => {
-        const itemDate = new Date(item.fecha)
-        return (
-          itemDate.getDate() === now.getDate() &&
-          itemDate.getMonth() === now.getMonth() &&
-          itemDate.getFullYear() === now.getFullYear()
-        )
-      })
-    }
-
-    return data
-  }
-
   const processData = () => {
     if (historicalData.length === 0) {
       return {
@@ -87,10 +59,7 @@ const StatisticsPage = () => {
     // Ordenar por fecha
     const sortedData = [...historicalData].sort((a, b) => new Date(a.fecha).getTime() - new Date(b.fecha).getTime())
 
-    // Aplicar filtro por período
-    const filteredData = filterDataByPeriod(sortedData)
-
-    const labels = filteredData.map((item) =>
+    const labels = sortedData.map((item) =>
       new Date(item.fecha).toLocaleDateString("es-ES", {
         day: "2-digit",
         month: "short",
@@ -101,10 +70,10 @@ const StatisticsPage = () => {
 
     return {
       labels,
-      temperatureData: filteredData.map((item) => item.temperatura),
-      humidityData: filteredData.map((item) => item.humedad),
-      rainData: filteredData.map((item) => item.lluvia),
-      sunData: filteredData.map((item) => item.sol),
+      temperatureData: sortedData.map((item) => item.temperatura),
+      humidityData: sortedData.map((item) => item.humedad),
+      rainData: sortedData.map((item) => item.lluvia),
+      sunData: sortedData.map((item) => item.sol),
     }
   }
 
@@ -207,32 +176,6 @@ const StatisticsPage = () => {
             <div className="estadisticas-header">
               <h1 className="estadisticas-title">Estadísticas</h1>
               <p className="estadisticas-description">Análisis detallado y métricas del rendimiento del sistema</p>
-
-              {/* Filtro por período */}
-              <div className="filter-container">
-                <div className="filter-label">Filtrar por período:</div>
-                <div className="filter-buttons">
-                  <button
-                    className={`filter-button ${filterPeriod === "all" ? "active" : ""}`}
-                    onClick={() => setFilterPeriod("all")}
-                  >
-                    Todos
-                  </button>
-                  <button
-                    className={`filter-button ${filterPeriod === "week" ? "active" : ""}`}
-                    onClick={() => setFilterPeriod("week")}
-                  >
-                    Última semana
-                  </button>
-                  <button
-                    className={`filter-button ${filterPeriod === "day" ? "active" : ""}`}
-                    onClick={() => setFilterPeriod("day")}
-                  >
-                    Último día
-                  </button>
-                </div>
-              </div>
-
               <div className="last-update-container">
                 <span className="last-update">Última actualización: {lastUpdate}</span>
               </div>
@@ -255,10 +198,6 @@ const StatisticsPage = () => {
                   <div className="chart-card">
                     <div className="chart-header">
                       <h3>Variación de Temperatura y Humedad</h3>
-                      <p className="chart-description">
-                        Este gráfico muestra la evolución de la temperatura (°C) y humedad (%) a lo largo del tiempo,
-                        permitiendo identificar patrones y tendencias climáticas.
-                      </p>
                       <div className="chart-legend">
                         <span className="legend-temperature">
                           <i></i> Temperatura
@@ -276,10 +215,6 @@ const StatisticsPage = () => {
                   <div className="chart-card">
                     <div className="chart-header">
                       <h3>Lluvia e Intensidad Solar</h3>
-                      <p className="chart-description">
-                        Este gráfico representa la cantidad de precipitación (mm) y la intensidad de radiación solar
-                        (lux) registradas, facilitando el análisis de la relación entre estos factores ambientales.
-                      </p>
                       <div className="chart-legend">
                         <span className="legend-rain">
                           <i></i> Lluvia
@@ -298,10 +233,6 @@ const StatisticsPage = () => {
                     <div className="chart-header">
                       <h3>Comparativa de Variables Climáticas</h3>
                       <p className="chart-subtitle">Valores actuales vs. valores de referencia</p>
-                      <p className="chart-description">
-                        Este gráfico radar compara los valores climáticos actuales con los valores de referencia
-                        ideales, permitiendo evaluar rápidamente las desviaciones en todas las variables monitorizadas.
-                      </p>
                     </div>
                     <div className="chart-wrapper">
                       <CombinedCharts.Radar data={radarChartData} />

@@ -10,14 +10,14 @@ const Sidebar = () => {
   const navigate = useNavigate()
 
   const handleLogout = (e: React.MouseEvent) => {
-    e.preventDefault() 
-    logout() 
+    e.preventDefault() // Prevenir la navegación por defecto del Link
+    logout() // Llamar a la función logout del AuthContext
   }
 
   return (
     <aside className="sidebar-container">
       <div className="sidebar-content">
-        <div className="sidebar-logo">🌐 EcoMap</div>
+        <div className="sidebar-logo">🌐</div>
         <nav className="sidebar-nav">
           <Link to="/dashboard" className={`sidebar-link ${location.pathname === "/dashboard" ? "active" : ""}`}>
             <span className="nav-icon dashboard-icon"></span>
@@ -37,6 +37,7 @@ const Sidebar = () => {
         </nav>
       </div>
       <div className="sidebar-footer">
+        {/* Reemplazar el Link con un botón que llame a handleLogout */}
         <button className="sidebar-exit-btn" onClick={handleLogout}>
           <span className="sidebar-exit-icon">🚪</span>
           Salir
@@ -47,3 +48,4 @@ const Sidebar = () => {
 }
 
 export default Sidebar
+

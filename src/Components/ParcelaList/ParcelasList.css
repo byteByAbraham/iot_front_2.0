@@ -33,22 +33,6 @@
   letter-spacing: 0.5px;
 }
 
-.parcelas-list-header-cell.sortable {
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-  position: relative;
-}
-
-.parcelas-list-header-cell.sortable:hover {
-  background-color: rgba(13, 211, 224, 0.2);
-}
-
-.sort-indicator {
-  margin-left: 0.25rem;
-  font-size: 0.8rem;
-  color: #0dd3e0;
-}
-
 /* Cuerpo de la tabla */
 .parcelas-list-body {
   color: var(--text-secondary);
@@ -95,21 +79,6 @@
   font-size: 0.9rem;
 }
 
-.parcelas-list-elimination {
-  color: var(--text-muted);
-  font-size: 0.9rem;
-}
-
-.elimination-indicator {
-  display: inline-block;
-  padding: 0.25rem 0.5rem;
-  border-radius: 4px;
-  background-color: rgba(239, 68, 68, 0.1);
-  color: #ef4444;
-  font-size: 0.8rem;
-  font-weight: 500;
-}
-
 /* Estado vacío */
 .parcelas-list-empty {
   display: flex;
@@ -136,21 +105,6 @@
 
 .parcelas-list-empty-text {
   max-width: 400px;
-  color: var(--text-secondary);
-}
-
-/* Footer de la tabla */
-.parcelas-list-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1rem 1.5rem;
-  background-color: rgba(13, 211, 224, 0.05);
-  border-top: 1px solid var(--border-subtle);
-}
-
-.parcelas-list-info {
-  font-size: 0.85rem;
   color: var(--text-secondary);
 }
 

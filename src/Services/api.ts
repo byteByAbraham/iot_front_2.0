@@ -22,10 +22,12 @@ api.interceptors.request.use(
     },
   )
   
+  // Interceptor para manejar errores de autenticación
   api.interceptors.response.use(
     (response) => response,
     (error) => {
       if (error.response && error.response.status === 401) {
+        // Si recibimos un 401 (no autorizado), limpiar el token y redirigir al login
         localStorage.removeItem("token")
         window.location.href = "/"
       }

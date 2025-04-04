@@ -21,7 +21,7 @@
 }
 
 .estadisticas-title::after {
-  content: "";
+  content: '';
   position: absolute;
   bottom: -8px;
   left: 0;
@@ -166,18 +166,10 @@
   border-radius: 3px;
 }
 
-.legend-temperature .chart-legend-color {
-  background-color: rgba(234, 84, 85, 0.7);
-}
-.legend-humidity .chart-legend-color {
-  background-color: rgba(77, 124, 254, 0.7);
-}
-.legend-rain .chart-legend-color {
-  background-color: rgba(16, 185, 129, 0.7);
-}
-.legend-sun .chart-legend-color {
-  background-color: rgba(245, 158, 11, 0.7);
-}
+.legend-temperature .chart-legend-color { background-color: rgba(234, 84, 85, 0.7); }
+.legend-humidity .chart-legend-color { background-color: rgba(77, 124, 254, 0.7); }
+.legend-rain .chart-legend-color { background-color: rgba(16, 185, 129, 0.7); }
+.legend-sun .chart-legend-color { background-color: rgba(245, 158, 11, 0.7); }
 
 .chart-wrapper {
   position: relative;
@@ -265,12 +257,8 @@
 }
 
 @keyframes spin {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
 
 /* Responsive */
@@ -278,15 +266,15 @@
   .charts-grid {
     gap: 1.25rem;
   }
-
+  
   .chart-card {
     padding: 1.25rem;
   }
-
+  
   .chart-wrapper {
     height: 250px;
   }
-
+  
   .estadisticas-title {
     font-size: 2.2rem;
   }
@@ -297,11 +285,11 @@
     grid-template-columns: 1fr;
     gap: 1rem;
   }
-
+  
   .chart-card {
     padding: 1rem;
   }
-
+  
   .estadisticas-title {
     font-size: 2rem;
   }
@@ -312,37 +300,37 @@
     flex-direction: column;
     align-items: flex-start;
   }
-
+  
   .time-range-buttons {
     width: 100%;
     justify-content: space-between;
   }
-
+  
   .chart-header {
     flex-direction: column;
     align-items: flex-start;
   }
-
+  
   .chart-legend {
     width: 100%;
     flex-wrap: wrap;
     gap: 0.75rem;
   }
-
+  
   .statistics-error {
     flex-direction: column;
     text-align: center;
     padding: 1rem;
   }
-
+  
   .statistics-error-icon {
     margin-bottom: 0.5rem;
   }
-
+  
   .estadisticas-title {
     font-size: 1.8rem;
   }
-
+  
   .estadisticas-description {
     font-size: 1rem;
   }
@@ -352,24 +340,26 @@
   .statistics-title {
     font-size: 1.25rem;
   }
-
+  
   .time-range-button {
     padding: 0.4rem 0.75rem;
     font-size: 0.8rem;
   }
-
+  
   .chart-wrapper {
     height: 200px;
   }
-
+  
   .estadisticas-title {
     font-size: 1.6rem;
   }
-
+  
   .estadisticas-description {
     font-size: 0.9rem;
   }
 }
+
+
 
 /* Añado estilos para ocultar la barra de desplazamiento */
 .statistics-container {
@@ -415,6 +405,7 @@
 
 /* Resto del CSS se mantiene igual */
 
+
 /* Add these styles to your existing Estadisticas.css file */
 
 .last-update-container {
@@ -434,93 +425,5 @@
   color: var(--text-secondary, #a0aec0);
   margin-top: 0.25rem;
   font-weight: normal;
-}
-
-.chart-description {
-  font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.6);
-  margin-top: 0.25rem;
-  margin-bottom: 0.75rem;
-  line-height: 1.4;
-  max-width: 95%;
-}
-
-/* Estilos para el filtro de período */
-.filter-container {
-  display: flex;
-  flex-direction: column;
-  margin-top: 1.5rem;
-  width: 100%;
-}
-
-.filter-label {
-  font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.7);
-  margin-bottom: 0.5rem;
-}
-
-.filter-buttons {
-  display: flex;
-  gap: 0.75rem;
-}
-
-.filter-button {
-  background-color: rgba(13, 211, 224, 0.05);
-  color: rgba(255, 255, 255, 0.7);
-  border: 1px solid rgba(13, 211, 224, 0.2);
-  padding: 0.5rem 1.25rem;
-  border-radius: 4px;
-  font-size: 0.85rem;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.filter-button:hover {
-  background-color: rgba(13, 211, 224, 0.15);
-  color: #ffffff;
-}
-
-.filter-button.active {
-  background-color: #0dd3e0;
-  color: #121212;
-  border-color: #0dd3e0;
-  font-weight: 500;
-}
-
-@media (max-width: 768px) {
-  .chart-description {
-    font-size: 0.85rem;
-  }
-
-  .filter-buttons {
-    flex-wrap: wrap;
-  }
-
-  .filter-button {
-    padding: 0.4rem 1rem;
-    font-size: 0.8rem;
-  }
-}
-
-@media (max-width: 576px) {
-  .chart-description {
-    font-size: 0.8rem;
-  }
-
-  .filter-label {
-    font-size: 0.8rem;
-  }
-
-  .filter-buttons {
-    width: 100%;
-    justify-content: space-between;
-  }
-
-  .filter-button {
-    flex: 1;
-    text-align: center;
-    padding: 0.4rem 0.5rem;
-    font-size: 0.75rem;
-  }
 }
 
