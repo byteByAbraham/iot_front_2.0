@@ -1,12 +1,12 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import axios from "axios"
 import Sidebar from "../Components/Sidebar/Sidebar"
 import Header from "../Components/Header/Header"
 import Footer from "../Components/Footer/Footer"
 import CombinedCharts from "../Components/Graficos/Charts"
 import "../Styles/Estadisticas.css"
+import { getHistoricalData } from "../Services/api"
 
 interface HistoricalData {
   id: number
@@ -32,8 +32,8 @@ const StatisticsPage = () => {
         setLoading(true)
         setError(null)
 
-        const response = await axios.get("http://localhost:3001/datos-generales")
-        setHistoricalData(response.data)
+        const data = await getHistoricalData()
+        setHistoricalData(data)
         setLastUpdate(new Date().toLocaleTimeString())
       } catch (err) {
         setError("Error al cargar datos históricos")
@@ -44,7 +44,7 @@ const StatisticsPage = () => {
     }
 
     fetchHistoricalData()
-    const interval = setInterval(fetchHistoricalData, 30000) // Actualizar cada 30 seg
+    const interval = setInterval(fetchHistoricalData, 30000)
     return () => clearInterval(interval)
   }, [])
 
@@ -54,12 +54,10 @@ const StatisticsPage = () => {
     const now = new Date()
 
     if (filterPeriod === "week") {
-      // Establecer fecha de inicio a 7 días atrás
       const startDate = new Date()
       startDate.setDate(now.getDate() - 7)
       return data.filter((item) => new Date(item.fecha) >= startDate)
     } else if (filterPeriod === "day") {
-      // Filtrar solo por el día actual
       return data.filter((item) => {
         const itemDate = new Date(item.fecha)
         return (
@@ -84,10 +82,8 @@ const StatisticsPage = () => {
       }
     }
 
-    // Ordenar por fecha
     const sortedData = [...historicalData].sort((a, b) => new Date(a.fecha).getTime() - new Date(b.fecha).getTime())
 
-    // Aplicar filtro por período
     const filteredData = filterDataByPeriod(sortedData)
 
     const labels = filteredData.map((item) =>
@@ -152,7 +148,6 @@ const StatisticsPage = () => {
     ],
   }
 
-  // Calcular promedios actuales y valores de referencia
   const currentAvgTemp = temperatureData.length
     ? temperatureData.reduce((a, b) => a + b, 0) / temperatureData.length
     : 0
@@ -160,11 +155,10 @@ const StatisticsPage = () => {
   const currentAvgRain = rainData.length ? rainData.reduce((a, b) => a + b, 0) / rainData.length : 0
   const currentAvgSun = sunData.length ? sunData.reduce((a, b) => a + b, 0) / sunData.length : 0
 
-  // Valores de referencia (podrían ser promedios históricos o valores ideales)
-  const referenceTemp = 25 // Temperatura ideal de referencia
-  const referenceHum = 60 // Humedad ideal de referencia
-  const referenceRain = 5 // Lluvia promedio de referencia
-  const referenceSun = 500 // Intensidad solar promedio de referencia
+  const referenceTemp = 25
+  const referenceHum = 60
+  const referenceRain = 5
+  const referenceSun = 500
 
   const radarChartData = {
     labels: ["Temperatura (°C)", "Humedad (%)", "Lluvia (mm)", "Intensidad Solar (lux)"],
@@ -203,12 +197,10 @@ const StatisticsPage = () => {
 
         <main className="dashboard-content">
           <div className="statistics-container">
-            {/* Añado el título y subtítulo aquí */}
             <div className="estadisticas-header">
               <h1 className="estadisticas-title">Estadísticas</h1>
               <p className="estadisticas-description">Análisis detallado y métricas del rendimiento del sistema</p>
 
-              {/* Filtro por período */}
               <div className="filter-container">
                 <div className="filter-label">Filtrar por período:</div>
                 <div className="filter-buttons">

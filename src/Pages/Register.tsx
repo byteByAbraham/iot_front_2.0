@@ -72,7 +72,6 @@ const Register = () => {
 
   return (
     <div className="register-container">
-      {/* Logo */}
       <div className="register-logo"></div>
 
       <h2 className="register-title">Registrar Usuario</h2>

@@ -32,7 +32,6 @@ const Map: React.FC<MapProps> = ({ parcelas, isRefreshing = false }) => {
       mapboxgl.accessToken =
         "pk.eyJ1IjoiYXN0cm9ncjE2IiwiYSI6ImNtODRvaXRxcDEwdGUya29zdm9najY2YzYifQ.sYq3Wt4uufTQM0_CohRR0g"
 
-      // Inicializar el mapa solo si no existe
       if (!mapInstance) {
         const map = new mapboxgl.Map({
           container: "map",
@@ -41,13 +40,10 @@ const Map: React.FC<MapProps> = ({ parcelas, isRefreshing = false }) => {
           zoom: 12,
         })
 
-        // Añadir controles de navegación
         map.addControl(new mapboxgl.NavigationControl(), "top-right")
 
-        // Guardar la instancia del mapa
         setMapInstance(map)
 
-        // Limpiar al desmontar
         return () => {
           map.remove()
           setMapInstance(null)
@@ -58,26 +54,21 @@ const Map: React.FC<MapProps> = ({ parcelas, isRefreshing = false }) => {
       setMapError(err.message || "Error al inicializar el mapa")
     }
 
-    // Si ya existe el mapa, no hacer nada en este efecto
     return () => {}
-  }, []) // Este efecto solo se ejecuta una vez al montar el componente
+  }, []) 
 
-  // Efecto para actualizar los marcadores cuando cambian las parcelas o el mapa
   useEffect(() => {
     if (!mapInstance || !parcelas.length) return
 
     try {
-      // Limpiar marcadores existentes
       const markers = document.querySelectorAll(".mapboxgl-marker")
       markers.forEach((marker) => marker.remove())
 
       console.log(`Añadiendo ${parcelas.length} marcadores al mapa`)
 
-      // Crear marcadores para cada parcela
       const bounds = new mapboxgl.LngLatBounds()
 
       parcelas.forEach((parcela) => {
-        // Verificar que las coordenadas son válidas
         if (!parcela.latitud || !parcela.longitud) {
           console.warn(`Parcela ${parcela.nombre} tiene coordenadas inválidas:`, parcela)
           return
@@ -85,7 +76,6 @@ const Map: React.FC<MapProps> = ({ parcelas, isRefreshing = false }) => {
 
         console.log(`Añadiendo marcador para parcela: ${parcela.nombre} en ${parcela.latitud}, ${parcela.longitud}`)
 
-        // Crear el marcador
         try {
           new mapboxgl.Marker({
             color: "#e63946",
@@ -101,14 +91,12 @@ const Map: React.FC<MapProps> = ({ parcelas, isRefreshing = false }) => {
             )
             .addTo(mapInstance)
 
-          // Extender los límites para incluir esta parcela
           bounds.extend([parcela.longitud, parcela.latitud])
         } catch (markerErr) {
           console.error(`Error al crear marcador para parcela ${parcela.nombre}:`, markerErr)
         }
       })
 
-      // Ajustar el mapa para mostrar todos los marcadores si hay parcelas
       if (parcelas.length > 0) {
         mapInstance.fitBounds(bounds, {
           padding: 50,
@@ -119,7 +107,7 @@ const Map: React.FC<MapProps> = ({ parcelas, isRefreshing = false }) => {
       console.error("Error al actualizar marcadores:", err)
       setMapError(err.message || "Error al actualizar marcadores")
     }
-  }, [parcelas, mapInstance]) // Este efecto se ejecuta cuando cambian las parcelas o el mapa
+  }, [parcelas, mapInstance]) 
 
   if (mapError) {
     return (

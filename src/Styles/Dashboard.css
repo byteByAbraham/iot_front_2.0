@@ -1,16 +1,15 @@
-/* Estilos para el Dashboard */
-/* Añado estilos para ocultar la barra de desplazamiento */
+
 .dashboard-container {
   display: flex;
   min-height: 100vh;
   background-color: var(--bg-dark);
   position: relative;
-  scrollbar-width: none; /* Para Firefox */
-  -ms-overflow-style: none; /* Para Internet Explorer y Edge */
+  scrollbar-width: none; 
+  -ms-overflow-style: none; 
 }
 
 .dashboard-container::-webkit-scrollbar {
-  display: none; /* Para Chrome, Safari y Opera */
+  display: none; 
 }
 
 .dashboard-main {
@@ -20,12 +19,12 @@
   min-height: 100vh;
   position: relative;
   z-index: var(--z-base);
-  scrollbar-width: none; /* Para Firefox */
-  -ms-overflow-style: none; /* Para Internet Explorer y Edge */
+  scrollbar-width: none; 
+  -ms-overflow-style: none; 
 }
 
 .dashboard-main::-webkit-scrollbar {
-  display: none; /* Para Chrome, Safari y Opera */
+  display: none; 
 }
 
 .dashboard-content {
@@ -33,17 +32,15 @@
   padding: 1.5rem;
   overflow-y: auto;
   animation: fadeIn 0.5s ease-out;
-  scrollbar-width: none; /* Para Firefox */
-  -ms-overflow-style: none; /* Para Internet Explorer y Edge */
+  scrollbar-width: none; 
+  -ms-overflow-style: none; 
 }
 
 .dashboard-content::-webkit-scrollbar {
-  display: none; /* Para Chrome, Safari y Opera */
+  display: none; 
 }
 
-/* Resto del CSS se mantiene igual */
 
-/* Estilos para el título y subtítulo */
 .dashboard-header {
   margin-bottom: 2rem;
   padding: 0 0 1rem 0;
@@ -129,7 +126,6 @@
   max-height: 450px;
 }
 
-/* Información de actualización */
 .dashboard-update-info {
   display: flex;
   flex-direction: column;
@@ -145,7 +141,6 @@
   margin-bottom: 0.25rem;
 }
 
-/* Efecto de gradiente sutil en el fondo */
 .dashboard-main::before {
   content: '';
   position: fixed;
@@ -158,7 +153,6 @@
   z-index: -1;
 }
 
-/* Estados de carga y error */
 .dashboard-loading {
   display: flex;
   flex-direction: column;
@@ -219,7 +213,6 @@
   100% { transform: rotate(360deg); }
 }
 
-/* Media queries para responsividad */
 @media (max-width: 1400px) {
   .dashboard-grid {
     grid-template-columns: 55% 45%;

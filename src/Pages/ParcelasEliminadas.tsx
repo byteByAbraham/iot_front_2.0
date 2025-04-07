@@ -1,12 +1,12 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import axios from "axios"
 import ParcelasList from "../Components/ParcelaList/ParcelasList"
 import Sidebar from "../Components/Sidebar/Sidebar"
 import Header from "../Components/Header/Header"
 import Footer from "../Components/Footer/Footer"
 import "../Styles/ParcelasEliminadas.css"
+import { getParcelasEliminadas } from "../Services/api"
 
 interface Parcela {
   id: string | number
@@ -23,33 +23,31 @@ const ParcelasEliminadas = () => {
   const [loading, setLoading] = useState<boolean>(true)
   const [error, setError] = useState<string | null>(null)
 
-  useEffect(() => {
-    const fetchParcelasEliminadas = async () => {
-      try {
-        const response = await axios.get("http://localhost:3001/parcelas/eliminadas")
+  const fetchParcelasEliminadas = async () => {
+    try {
+      const data = await getParcelasEliminadas()
 
-        // Asegurarse de que cada parcela tenga una fecha de eliminación
-        const parcelasConFechaEliminacion = response.data.map((parcela: Parcela) => {
-          if (!parcela.fecha_eliminacion) {
-            // Si no tiene fecha de eliminación, asignar la fecha actual
-            return {
-              ...parcela,
-              fecha_eliminacion: new Date().toISOString(),
-            }
+      const parcelasConFechaEliminacion = data.map((parcela: Parcela) => {
+        if (!parcela.fecha_eliminacion) {
+          return {
+            ...parcela,
+            fecha_eliminacion: new Date().toISOString(),
           }
-          return parcela
-        })
+        }
+        return parcela
+      })
 
-        setParcelas(parcelasConFechaEliminacion)
-        setError(null)
-      } catch (error) {
-        console.error("Error al obtener las parcelas eliminadas:", error)
-        setError("No se pudieron cargar las parcelas eliminadas. Por favor, intente nuevamente.")
-      } finally {
-        setLoading(false)
-      }
+      setParcelas(parcelasConFechaEliminacion)
+      setError(null)
+    } catch (error) {
+      console.error("Error al obtener las parcelas eliminadas:", error)
+      setError("No se pudieron cargar las parcelas eliminadas. Por favor, intente nuevamente.")
+    } finally {
+      setLoading(false)
     }
+  }
 
+  useEffect(() => {
     fetchParcelasEliminadas()
   }, [])
 
@@ -76,29 +74,7 @@ const ParcelasEliminadas = () => {
                       onClick={() => {
                         setLoading(true)
                         setError(null)
-                        // Reintentar la carga
-                        axios
-                          .get("http://localhost:3001/parcelas/eliminadas")
-                          .then((response) => {
-                            // Asegurarse de que cada parcela tenga una fecha de eliminación
-                            const parcelasConFechaEliminacion = response.data.map((parcela: Parcela) => {
-                              if (!parcela.fecha_eliminacion) {
-                                return {
-                                  ...parcela,
-                                  fecha_eliminacion: new Date().toISOString(),
-                                }
-                              }
-                              return parcela
-                            })
-
-                            setParcelas(parcelasConFechaEliminacion)
-                            setError(null)
-                          })
-                          .catch((error) => {
-                            console.error("Error al obtener las parcelas eliminadas:", error)
-                            setError("No se pudieron cargar las parcelas eliminadas. Por favor, intente nuevamente.")
-                          })
-                          .finally(() => setLoading(false))
+                        fetchParcelasEliminadas()
                       }}
                     >
                       Reintentar

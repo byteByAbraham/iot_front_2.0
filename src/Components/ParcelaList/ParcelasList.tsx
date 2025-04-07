@@ -26,7 +26,6 @@ const ParcelasList = ({ parcelas }: ParcelasListProps) => {
     direction: "ascending",
   })
 
-  // Función para formatear la fecha correctamente
   const formatDate = (dateString: string) => {
     if (!dateString) return "No disponible"
 
@@ -40,7 +39,6 @@ const ParcelasList = ({ parcelas }: ParcelasListProps) => {
     }
   }
 
-  // Función para calcular cuánto tiempo ha pasado desde la eliminación
   const getTimeAgo = (dateString: string) => {
     if (!dateString) return ""
 
@@ -69,7 +67,6 @@ const ParcelasList = ({ parcelas }: ParcelasListProps) => {
     }
   }
 
-  // Función para ordenar las parcelas
   const requestSort = (key: keyof Parcela) => {
     let direction: "ascending" | "descending" = "ascending"
 
@@ -80,7 +77,6 @@ const ParcelasList = ({ parcelas }: ParcelasListProps) => {
     setSortConfig({ key, direction })
   }
 
-  // Ordenar las parcelas según la configuración actual
   const sortedParcelas = [...parcelas].sort((a, b) => {
     if (!sortConfig.key) return 0
 
@@ -96,7 +92,6 @@ const ParcelasList = ({ parcelas }: ParcelasListProps) => {
     return 0
   })
 
-  // Función para renderizar el indicador de ordenamiento
   const getSortIndicator = (key: keyof Parcela) => {
     if (sortConfig.key !== key) return null
 

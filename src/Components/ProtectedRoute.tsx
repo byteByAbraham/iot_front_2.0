@@ -14,7 +14,6 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
   const [isChecking, setIsChecking] = useState(true)
 
   useEffect(() => {
-    // Dar tiempo para que se cargue el token
     const timer = setTimeout(() => {
       setIsChecking(false)
     }, 500)
@@ -23,7 +22,6 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
   }, [])
 
   if (isChecking) {
-    // Mostrar un indicador de carga mientras se verifica
     return (
       <div style={{ display: "flex", justifyContent: "center", alignItems: "center", height: "100vh" }}>
         <div
@@ -41,11 +39,9 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
   }
 
   if (!isAuthenticated) {
-    // Redirigir al login si no está autenticado
     return <Navigate to="/" replace />
   }
 
-  // Si está autenticado, mostrar el contenido protegido
   return <>{children}</>
 }
 

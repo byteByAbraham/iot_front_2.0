@@ -64,7 +64,6 @@ const Login = () => {
 
   return (
     <div className="login-container">
-      {/* Logo */}
       <div className="login-logo"></div>
 
       <h2 className="login-title">Iniciar Sesión</h2>

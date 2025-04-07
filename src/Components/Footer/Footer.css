@@ -1,4 +1,3 @@
-/* Estilos para el Footer */
 .footer-container {
   background-color: var(--bg-card);
   color: var(--text-secondary);
@@ -10,7 +9,6 @@
   z-index: var(--z-sticky);
 }
 
-/* Efecto de borde superior con gradiente */
 .footer-container::before {
   content: '';
   position: absolute;
@@ -27,7 +25,6 @@
   );
 }
 
-/* Efecto de sombra sutil */
 .footer-container::after {
   content: '';
   position: absolute;
@@ -39,7 +36,6 @@
   pointer-events: none;
 }
 
-/* Estilo para el texto del footer */
 .footer-text {
   position: relative;
   display: inline-block;
@@ -63,7 +59,6 @@
   opacity: 0.7;
 }
 
-/* Enlaces en el footer */
 .footer-link {
   color: var(--accent-teal);
   transition: color var(--transition-fast);
@@ -89,7 +84,6 @@
   width: 100%;
 }
 
-/* Responsive */
 @media (max-width: 768px) {
   .footer-container {
     padding: 1rem;

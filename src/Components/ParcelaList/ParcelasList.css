@@ -1,4 +1,3 @@
-/* Estilos para el componente ParcelasList */
 .parcelas-list-container {
   width: 100%;
   border-radius: var(--radius-lg);
@@ -8,14 +7,12 @@
   border: 1px solid var(--border-subtle);
 }
 
-/* Tabla de parcelas */
 .parcelas-list-table {
   width: 100%;
   border-collapse: collapse;
   text-align: left;
 }
 
-/* Encabezado de la tabla */
 .parcelas-list-header {
   background-color: rgba(13, 211, 224, 0.1);
 }
@@ -49,7 +46,6 @@
   color: #0dd3e0;
 }
 
-/* Cuerpo de la tabla */
 .parcelas-list-body {
   color: var(--text-secondary);
 }
@@ -72,7 +68,6 @@
   font-size: 0.95rem;
 }
 
-/* Estilos específicos para cada tipo de celda */
 .parcelas-list-name {
   font-weight: 500;
   color: var(--text-primary);
@@ -110,7 +105,6 @@
   font-weight: 500;
 }
 
-/* Estado vacío */
 .parcelas-list-empty {
   display: flex;
   flex-direction: column;
@@ -139,7 +133,6 @@
   color: var(--text-secondary);
 }
 
-/* Footer de la tabla */
 .parcelas-list-footer {
   display: flex;
   justify-content: space-between;
@@ -154,7 +147,6 @@
   color: var(--text-secondary);
 }
 
-/* Responsive */
 @media (max-width: 768px) {
   .parcelas-list-container {
     overflow-x: auto;

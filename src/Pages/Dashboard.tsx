@@ -1,13 +1,13 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import axios from "axios"
 import Sidebar from "../Components/Sidebar/Sidebar"
 import Header from "../Components/Header/Header"
 import Footer from "../Components/Footer/Footer"
 import Card from "../Components/Cards/Card"
 import Map from "../Components/Map/Map"
 import "../Styles/Dashboard.css"
+import { fetchExternalApiData, getParcelasEliminadas, fetchDatosGenerales } from "../Services/api"
 
 interface SensorData {
   temperatura: number
@@ -45,49 +45,43 @@ const Dashboard = () => {
 
   const fetchData = async () => {
     try {
-      // Solo mostrar el spinner completo en la carga inicial
       if (isLoading) {
-        // Mantener isLoading para la carga inicial
       } else {
-        // Para actualizaciones posteriores, usar isRefreshing
         setIsRefreshing(true)
       }
 
       setError(null)
 
-      const externalApiRes = await axios.get("https://moriahmkt.com/iotapp/updated/")
-      console.log("Datos de API externa:", externalApiRes.data)
+      const externalApiData = await fetchExternalApiData()
+      console.log("Datos de API externa:", externalApiData)
 
-      const parcelasExternas = externalApiRes.data.parcelas || []
+      const parcelasExternas = externalApiData.parcelas || []
 
-      const parcelasEliminadasRes = await axios.get("http://localhost:3001/parcelas/eliminadas")
-      console.log("Parcelas eliminadas:", parcelasEliminadasRes.data)
+      const parcelasEliminadasData = await getParcelasEliminadas()
+      console.log("Parcelas eliminadas:", parcelasEliminadasData)
 
-      setParcelasEliminadas(parcelasEliminadasRes.data)
+      setParcelasEliminadas(parcelasEliminadasData)
 
-      const sensorDataRes = await axios.get(`http://localhost:3001/datos-generales/ultimo?t=${Date.now()}`)
+      const sensorDataRes = await fetchDatosGenerales()
+      console.log("Datos de sensores:", sensorDataRes)
 
-      console.log("Datos de sensores:", sensorDataRes.data)
-
-      if (sensorDataRes.data && sensorDataRes.data.data) {
+      if (sensorDataRes && sensorDataRes.data) {
         setSensorData({
-          temperatura: sensorDataRes.data.data.temperatura,
-          humedad: sensorDataRes.data.data.humedad,
-          lluvia: sensorDataRes.data.data.lluvia,
-          sol: sensorDataRes.data.data.sol,
-          fecha: sensorDataRes.data.data.fecha,
+          temperatura: sensorDataRes.data.temperatura,
+          humedad: sensorDataRes.data.humedad,
+          lluvia: sensorDataRes.data.lluvia,
+          sol: sensorDataRes.data.sol,
+          fecha: sensorDataRes.data.fecha,
         })
-      } else if (externalApiRes.data.sensores) {
-        // Usar datos de sensores de la API externa si no hay datos locales
+      } else if (externalApiData.sensores) {
         setSensorData({
-          temperatura: externalApiRes.data.sensores.temperatura,
-          humedad: externalApiRes.data.sensores.humedad,
-          lluvia: externalApiRes.data.sensores.lluvia,
-          sol: externalApiRes.data.sensores.sol,
+          temperatura: externalApiData.sensores.temperatura,
+          humedad: externalApiData.sensores.humedad,
+          lluvia: externalApiData.sensores.lluvia,
+          sol: externalApiData.sensores.sol,
         })
       }
 
-      // Guardar todas las parcelas de la API externa
       setParcelas(parcelasExternas)
 
       setLastUpdate(new Date().toLocaleTimeString())
@@ -113,19 +107,14 @@ const Dashboard = () => {
     return () => clearInterval(interval)
   }, [])
 
-  // Filtrar parcelas para excluir las eliminadas
   const filtrarParcelasActivas = () => {
-    // Si no hay parcelas eliminadas, devolver todas las parcelas
     if (!parcelasEliminadas.length) return parcelas
 
-    // Crear un conjunto con los IDs de las parcelas eliminadas para búsqueda eficiente
     const idsEliminados = new Set(parcelasEliminadas.map((p) => p.id))
 
-    // Filtrar las parcelas que no están en el conjunto de eliminadas
     return parcelas.filter((parcela) => !idsEliminados.has(parcela.id))
   }
 
-  // Solo mostrar la pantalla de carga completa en la carga inicial
   if (isLoading) {
     return (
       <div className="dashboard-loading">
@@ -147,7 +136,6 @@ const Dashboard = () => {
     )
   }
 
-  // Obtener solo las parcelas activas para el mapa
   const parcelasActivas = filtrarParcelasActivas()
   console.log("Parcelas activas para mostrar en el mapa:", parcelasActivas)
 
@@ -166,7 +154,6 @@ const Dashboard = () => {
 
           <div className="dashboard-grid">
             <div className="dashboard-map-container">
-              {/* Pasar solo las parcelas activas al mapa */}
               <Map parcelas={parcelasActivas} isRefreshing={isRefreshing} />
             </div>
 

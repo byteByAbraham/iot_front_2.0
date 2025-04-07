@@ -1,49 +1,39 @@
-/* Variables globales para la aplicación - Tema Oscuro Minimalista */
 :root {
-  /* Paleta de colores oscura y minimalista */
-  --bg-dark: #0c1220;            /* Fondo principal azul muy oscuro */
-  --bg-card: #1a2332;            /* Fondo de tarjetas */
-  --bg-input: #2a3446;           /* Fondo de inputs */
+  --bg-dark: #0c1220;            
+  --bg-card: #1a2332;            
+  --bg-input: #2a3446;           
   
-  /* Acentos de color vibrantes */
-  --accent-blue: #4d7cfe;        /* Azul vibrante para login */
-  --accent-blue-hover: #5a89ff;  /* Azul al hacer hover */
-  --accent-teal: #0dd3e0;        /* Turquesa para register */
-  --accent-teal-hover: #20e0ed;  /* Turquesa al hacer hover */
-  --accent-red: #ef4444;         /* Rojo para alertas y errores */
+  --accent-blue: #4d7cfe;       
+  --accent-blue-hover: #5a89ff;  
+  --accent-teal: #0dd3e0;        
+  --accent-teal-hover: #20e0ed;  
+  --accent-red: #ef4444;         
   
-  /* Colores de texto */
-  --text-primary: #f8fafc;       /* Texto principal claro */
-  --text-secondary: #a0aec0;     /* Texto secundario */
-  --text-muted: #718096;         /* Texto atenuado */
+  --text-primary: #f8fafc;       
+  --text-secondary: #a0aec0;     
+  --text-muted: #718096;         
   
-  /* Colores de borde */
-  --border-subtle: rgba(255, 255, 255, 0.05);  /* Borde sutil */
-  --border-focus: rgba(77, 124, 254, 0.5);     /* Borde al enfocar */
+  --border-subtle: rgba(255, 255, 255, 0.05);  
+  --border-focus: rgba(77, 124, 254, 0.5);   
+
+  --error: #ef4444;              
+  --success: #10b981;            
+  --warning: #f59e0b;            
+  --info: #3b82f6;               
   
-  /* Colores de estado */
-  --error: #ef4444;              /* Error */
-  --success: #10b981;            /* Éxito */
-  --warning: #f59e0b;            /* Advertencia */
-  --info: #3b82f6;               /* Información */
-  
-  /* Sombras */
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
   --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.4);
   
-  /* Bordes redondeados */
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 12px;
   --radius-full: 9999px;
   
-  /* Transiciones */
   --transition-fast: 0.15s ease;
   --transition-normal: 0.25s ease;
   --transition-slow: 0.4s ease;
   
-  /* Z-index layers */
   --z-base: 1;
   --z-dropdown: 10;
   --z-sticky: 20;
@@ -53,7 +43,6 @@
   --z-tooltip: 60;
 }
 
-/* Estilos globales */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -75,7 +64,6 @@ body {
   overflow-x: hidden;
 }
 
-/* Estilos para enlaces globales */
 a {
   color: var(--accent-teal);
   text-decoration: none;
@@ -86,24 +74,21 @@ a:hover {
   color: var(--accent-teal-hover);
 }
 
-/* Estilos para botones globales */
 button {
   cursor: pointer;
   font-family: inherit;
 }
 
-/* Estilos globales para ocultar scrollbar */
 html, body {
-  scrollbar-width: none; /* Para Firefox */
-  -ms-overflow-style: none; /* Para Internet Explorer y Edge */
+  scrollbar-width: none; 
+  -ms-overflow-style: none; 
 }
 
 html::-webkit-scrollbar, 
 body::-webkit-scrollbar {
-  display: none; /* Para Chrome, Safari y Opera */
+  display: none; 
 }
 
-/* Aplicar a todos los elementos con scroll */
 * {
   scrollbar-width: thin;
   scrollbar-color: transparent transparent;
@@ -127,12 +112,10 @@ button:disabled {
   opacity: 0.6;
 }
 
-/* Estilos para inputs globales */
 input, select, textarea {
   font-family: inherit;
 }
 
-/* Animaciones */
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
@@ -150,7 +133,6 @@ input, select, textarea {
   100% { opacity: 0.6; }
 }
 
-/* Estilos para el layout principal */
 .app-container {
   display: flex;
   flex-direction: column;
@@ -168,7 +150,6 @@ input, select, textarea {
   overflow-y: auto;
 }
 
-/* Utilidades */
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -181,7 +162,6 @@ input, select, textarea {
   border-width: 0;
 }
 
-/* Media queries para responsividad */
 @media (max-width: 1200px) {
   .content-area {
     padding: 1.25rem;

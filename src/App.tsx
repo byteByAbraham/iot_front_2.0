@@ -9,13 +9,12 @@ import Estadisticas from "./Pages/Estadisticas"
 import ParcelasEliminadas from "./Pages/ParcelasEliminadas"
 import { AuthProvider, useAuth } from "./Context/AuthContext"
 import { useEffect } from "react"
+import type { JSX } from "react"
 
-// Componente para redirigir a login si no está autenticado
 const RequireAuth = ({ children }: { children: JSX.Element }) => {
   const { isAuthenticated } = useAuth()
   const location = useLocation()
 
-  // Si no está autenticado, redirigir a login guardando la ubicación actual
   if (!isAuthenticated) {
     return <Navigate to="/" state={{ from: location }} replace />
   }
@@ -33,14 +32,11 @@ const App = () => {
   )
 }
 
-// Separamos las rutas en un componente para poder usar el hook useAuth
 const AppRoutes = () => {
   const { isAuthenticated } = useAuth()
   const location = useLocation()
 
-  // Efecto para verificar la autenticación en cada cambio de ruta
   useEffect(() => {
-    // Si intenta acceder a una ruta protegida sin autenticación, redirigir a login
     if (!isAuthenticated && location.pathname !== "/" && location.pathname !== "/register") {
       window.location.href = "/"
     }
@@ -48,11 +44,10 @@ const AppRoutes = () => {
 
   return (
     <Routes>
-      {/* Rutas públicas */}
-      <Route path="/" element={isAuthenticated ? <Navigate to="/dashboard" replace /> : <Login />} />
+      {/* Modificado para que siempre muestre el Login en la ruta principal */}
+      <Route path="/" element={<Login />} />
       <Route path="/register" element={isAuthenticated ? <Navigate to="/dashboard" replace /> : <Register />} />
 
-      {/* Rutas protegidas */}
       <Route
         path="/dashboard"
         element={
@@ -80,7 +75,6 @@ const AppRoutes = () => {
         }
       />
 
-      {/* Ruta por defecto si no coincide con ninguna */}
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )

@@ -1,4 +1,3 @@
-/* Estilos minimalistas para las tarjetas IoT */
 .iot-card {
   display: flex;
   flex-direction: column;
@@ -18,7 +17,6 @@
   z-index: var(--z-base);
 }
 
-/* Efecto de gradiente sutil en las tarjetas */
 .iot-card::after {
   content: '';
   position: absolute;
@@ -31,7 +29,6 @@
   z-index: 1;
 }
 
-/* Línea de acento en el borde superior */
 .iot-card::before {
   content: '';
   position: absolute;
@@ -107,7 +104,6 @@
   z-index: 2;
 }
 
-/* Estados de la tarjeta */
 .iot-card.loading .iot-card-number,
 .iot-card.loading .iot-card-icon {
   animation: pulse 1.5s infinite;
@@ -125,7 +121,6 @@
   text-fill-color: transparent;
 }
 
-/* Estilos responsivos */
 @media (max-width: 1200px) {
   .iot-card {
     padding: 1.25rem;
