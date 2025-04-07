@@ -46,6 +46,7 @@ const Dashboard = () => {
   const fetchData = async () => {
     try {
       if (isLoading) {
+        // Mantenemos isLoading para la primera carga
       } else {
         setIsRefreshing(true)
       }
@@ -115,27 +116,6 @@ const Dashboard = () => {
     return parcelas.filter((parcela) => !idsEliminados.has(parcela.id))
   }
 
-  if (isLoading) {
-    return (
-      <div className="dashboard-loading">
-        <div className="loading-spinner"></div>
-        <p>Cargando datos...</p>
-      </div>
-    )
-  }
-
-  if (error) {
-    return (
-      <div className="dashboard-error">
-        <h3 className="dashboard-error-title">Error</h3>
-        <p className="dashboard-error-message">{error}</p>
-        <button className="dashboard-error-button" onClick={fetchData}>
-          Reintentar
-        </button>
-      </div>
-    )
-  }
-
   const parcelasActivas = filtrarParcelasActivas()
   console.log("Parcelas activas para mostrar en el mapa:", parcelasActivas)
 
@@ -150,19 +130,49 @@ const Dashboard = () => {
           <div className="dashboard-header">
             <h1 className="dashboard-title">Dashboard</h1>
             <p className="dashboard-description">Panel de control con información general del sistema</p>
+
+            {error && (
+              <div className="dashboard-error">
+                <h3 className="dashboard-error-title">Error</h3>
+                <p className="dashboard-error-message">{error}</p>
+                <button className="dashboard-error-button" onClick={fetchData}>
+                  Reintentar
+                </button>
+              </div>
+            )}
           </div>
 
           <div className="dashboard-grid">
             <div className="dashboard-map-container">
-              <Map parcelas={parcelasActivas} isRefreshing={isRefreshing} />
+              <Map parcelas={parcelasActivas} isRefreshing={isLoading || isRefreshing} />
             </div>
 
             <div className="dashboard-cards-container">
               <div className="dashboard-cards-grid">
-                <Card title="Temperatura" value={sensorData.temperatura.toFixed(1)} unit="°C" loading={isRefreshing} />
-                <Card title="Humedad" value={sensorData.humedad.toFixed(1)} unit="%" loading={isRefreshing} />
-                <Card title="Lluvia" value={sensorData.lluvia.toFixed(1)} unit="mm" loading={isRefreshing} />
-                <Card title="Intensidad del Sol" value={sensorData.sol.toFixed(1)} unit="lux" loading={isRefreshing} />
+                <Card
+                  title="Temperatura"
+                  value={sensorData.temperatura.toFixed(1)}
+                  unit="°C"
+                  loading={isLoading || isRefreshing}
+                />
+                <Card
+                  title="Humedad"
+                  value={sensorData.humedad.toFixed(1)}
+                  unit="%"
+                  loading={isLoading || isRefreshing}
+                />
+                <Card
+                  title="Lluvia"
+                  value={sensorData.lluvia.toFixed(1)}
+                  unit="mm"
+                  loading={isLoading || isRefreshing}
+                />
+                <Card
+                  title="Intensidad del Sol"
+                  value={sensorData.sol.toFixed(1)}
+                  unit="lux"
+                  loading={isLoading || isRefreshing}
+                />
               </div>
 
               <div className="dashboard-status">
