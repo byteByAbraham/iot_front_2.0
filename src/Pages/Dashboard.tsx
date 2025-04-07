@@ -46,7 +46,6 @@ const Dashboard = () => {
   const fetchData = async () => {
     try {
       if (isLoading) {
-        // Mantenemos isLoading para la primera carga
       } else {
         setIsRefreshing(true)
       }
