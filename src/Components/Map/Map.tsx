@@ -20,35 +20,42 @@ interface Parcela {
 
 interface MapProps {
   parcelas: Parcela[]
+  isRefreshing?: boolean
 }
 
-const Map: React.FC<MapProps> = ({ parcelas }) => {
+const Map: React.FC<MapProps> = ({ parcelas, isRefreshing = false }) => {
   const [mapInstance, setMapInstance] = useState<mapboxgl.Map | null>(null)
+  const [mapError, setMapError] = useState<string | null>(null)
 
   useEffect(() => {
-    mapboxgl.accessToken =
-      "pk.eyJ1IjoiYXN0cm9ncjE2IiwiYSI6ImNtODRvaXRxcDEwdGUya29zdm9najY2YzYifQ.sYq3Wt4uufTQM0_CohRR0g"
+    try {
+      mapboxgl.accessToken =
+        "pk.eyJ1IjoiYXN0cm9ncjE2IiwiYSI6ImNtODRvaXRxcDEwdGUya29zdm9najY2YzYifQ.sYq3Wt4uufTQM0_CohRR0g"
 
-    // Inicializar el mapa solo si no existe
-    if (!mapInstance) {
-      const map = new mapboxgl.Map({
-        container: "map",
-        style: "mapbox://styles/mapbox/streets-v11",
-        center: [-86.8918, 21.0619],
-        zoom: 12,
-      })
+      // Inicializar el mapa solo si no existe
+      if (!mapInstance) {
+        const map = new mapboxgl.Map({
+          container: "map",
+          style: "mapbox://styles/mapbox/streets-v11",
+          center: [-86.8918, 21.0619],
+          zoom: 12,
+        })
 
-      // Añadir controles de navegación
-      map.addControl(new mapboxgl.NavigationControl(), "top-right")
+        // Añadir controles de navegación
+        map.addControl(new mapboxgl.NavigationControl(), "top-right")
 
-      // Guardar la instancia del mapa
-      setMapInstance(map)
+        // Guardar la instancia del mapa
+        setMapInstance(map)
 
-      // Limpiar al desmontar
-      return () => {
-        map.remove()
-        setMapInstance(null)
+        // Limpiar al desmontar
+        return () => {
+          map.remove()
+          setMapInstance(null)
+        }
       }
+    } catch (err) {
+      console.error("Error al inicializar el mapa:", err)
+      setMapError(err.message || "Error al inicializar el mapa")
     }
 
     // Si ya existe el mapa, no hacer nada en este efecto
@@ -59,54 +66,81 @@ const Map: React.FC<MapProps> = ({ parcelas }) => {
   useEffect(() => {
     if (!mapInstance || !parcelas.length) return
 
-    // Limpiar marcadores existentes
-    const markers = document.querySelectorAll(".mapboxgl-marker")
-    markers.forEach((marker) => marker.remove())
+    try {
+      // Limpiar marcadores existentes
+      const markers = document.querySelectorAll(".mapboxgl-marker")
+      markers.forEach((marker) => marker.remove())
 
-    console.log(`Añadiendo ${parcelas.length} marcadores al mapa`)
+      console.log(`Añadiendo ${parcelas.length} marcadores al mapa`)
 
-    // Crear marcadores para cada parcela
-    const bounds = new mapboxgl.LngLatBounds()
+      // Crear marcadores para cada parcela
+      const bounds = new mapboxgl.LngLatBounds()
 
-    parcelas.forEach((parcela) => {
-      // Verificar que las coordenadas son válidas
-      if (!parcela.latitud || !parcela.longitud) {
-        console.warn(`Parcela ${parcela.nombre} tiene coordenadas inválidas:`, parcela)
-        return
+      parcelas.forEach((parcela) => {
+        // Verificar que las coordenadas son válidas
+        if (!parcela.latitud || !parcela.longitud) {
+          console.warn(`Parcela ${parcela.nombre} tiene coordenadas inválidas:`, parcela)
+          return
+        }
+
+        console.log(`Añadiendo marcador para parcela: ${parcela.nombre} en ${parcela.latitud}, ${parcela.longitud}`)
+
+        // Crear el marcador
+        try {
+          new mapboxgl.Marker({
+            color: "#e63946",
+          })
+            .setLngLat([parcela.longitud, parcela.latitud])
+            .setPopup(
+              new mapboxgl.Popup().setHTML(`
+              <h3>${parcela.nombre}</h3>
+              <p><strong>Tipo de cultivo:</strong> ${parcela.tipo_cultivo}</p>
+              <p><strong>Responsable:</strong> ${parcela.responsable}</p>
+              <p><strong>Último riego:</strong> ${new Date(parcela.ultimo_riego).toLocaleString()}</p>
+            `),
+            )
+            .addTo(mapInstance)
+
+          // Extender los límites para incluir esta parcela
+          bounds.extend([parcela.longitud, parcela.latitud])
+        } catch (markerErr) {
+          console.error(`Error al crear marcador para parcela ${parcela.nombre}:`, markerErr)
+        }
+      })
+
+      // Ajustar el mapa para mostrar todos los marcadores si hay parcelas
+      if (parcelas.length > 0) {
+        mapInstance.fitBounds(bounds, {
+          padding: 50,
+          maxZoom: 15,
+        })
       }
-
-      console.log(`Añadiendo marcador para parcela: ${parcela.nombre} en ${parcela.latitud}, ${parcela.longitud}`)
-
-      // Crear el marcador
-      new mapboxgl.Marker({
-        color: "#e63946",
-      })
-        .setLngLat([parcela.longitud, parcela.latitud])
-        .setPopup(
-          new mapboxgl.Popup().setHTML(`
-          <h3>${parcela.nombre}</h3>
-          <p><strong>Tipo de cultivo:</strong> ${parcela.tipo_cultivo}</p>
-          <p><strong>Responsable:</strong> ${parcela.responsable}</p>
-          <p><strong>Último riego:</strong> ${new Date(parcela.ultimo_riego).toLocaleString()}</p>
-        `),
-        )
-        .addTo(mapInstance)
-
-      // Extender los límites para incluir esta parcela
-      bounds.extend([parcela.longitud, parcela.latitud])
-    })
-
-    // Ajustar el mapa para mostrar todos los marcadores si hay parcelas
-    if (parcelas.length > 0) {
-      mapInstance.fitBounds(bounds, {
-        padding: 50,
-        maxZoom: 15,
-      })
+    } catch (err) {
+      console.error("Error al actualizar marcadores:", err)
+      setMapError(err.message || "Error al actualizar marcadores")
     }
   }, [parcelas, mapInstance]) // Este efecto se ejecuta cuando cambian las parcelas o el mapa
 
+  if (mapError) {
+    return (
+      <div id="map" className="iot-map">
+        <div className="iot-map-error">
+          <div className="iot-map-error-message">Error en el mapa: {mapError}</div>
+          <button className="iot-map-error-button" onClick={() => setMapError(null)}>
+            Reintentar
+          </button>
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div id="map" className="iot-map">
+      {isRefreshing && (
+        <div className="iot-map-loading" style={{ opacity: 0.3, backgroundColor: "rgba(26, 35, 50, 0.3)" }}>
+          <div className="iot-map-loading-spinner"></div>
+        </div>
+      )}
       {(!parcelas || parcelas.length === 0) && (
         <div className="no-parcelas-message">No hay parcelas activas para mostrar</div>
       )}

@@ -40,28 +40,31 @@ const Dashboard = () => {
   })
   const [lastUpdate, setLastUpdate] = useState<string>("No hay datos")
   const [isLoading, setIsLoading] = useState<boolean>(true)
+  const [isRefreshing, setIsRefreshing] = useState<boolean>(false)
   const [error, setError] = useState<string | null>(null)
 
   const fetchData = async () => {
     try {
-      setIsLoading(true)
+      // Solo mostrar el spinner completo en la carga inicial
+      if (isLoading) {
+        // Mantener isLoading para la carga inicial
+      } else {
+        // Para actualizaciones posteriores, usar isRefreshing
+        setIsRefreshing(true)
+      }
+
       setError(null)
 
-      // 1. Obtener datos de la API externa (todas las parcelas)
       const externalApiRes = await axios.get("https://moriahmkt.com/iotapp/updated/")
       console.log("Datos de API externa:", externalApiRes.data)
 
-      // Extraer parcelas de la API externa
       const parcelasExternas = externalApiRes.data.parcelas || []
 
-      // 2. Obtener parcelas eliminadas de la API local
       const parcelasEliminadasRes = await axios.get("http://localhost:3001/parcelas/eliminadas")
       console.log("Parcelas eliminadas:", parcelasEliminadasRes.data)
 
-      // Guardar parcelas eliminadas
       setParcelasEliminadas(parcelasEliminadasRes.data)
 
-      // 3. Obtener datos de sensores
       const sensorDataRes = await axios.get(`http://localhost:3001/datos-generales/ultimo?t=${Date.now()}`)
 
       console.log("Datos de sensores:", sensorDataRes.data)
@@ -99,6 +102,7 @@ const Dashboard = () => {
       })
     } finally {
       setIsLoading(false)
+      setIsRefreshing(false)
     }
   }
 
@@ -121,6 +125,7 @@ const Dashboard = () => {
     return parcelas.filter((parcela) => !idsEliminados.has(parcela.id))
   }
 
+  // Solo mostrar la pantalla de carga completa en la carga inicial
   if (isLoading) {
     return (
       <div className="dashboard-loading">
@@ -133,9 +138,11 @@ const Dashboard = () => {
   if (error) {
     return (
       <div className="dashboard-error">
-        <h3>Error</h3>
-        <p>{error}</p>
-        <button onClick={fetchData}>Reintentar</button>
+        <h3 className="dashboard-error-title">Error</h3>
+        <p className="dashboard-error-message">{error}</p>
+        <button className="dashboard-error-button" onClick={fetchData}>
+          Reintentar
+        </button>
       </div>
     )
   }
@@ -160,15 +167,15 @@ const Dashboard = () => {
           <div className="dashboard-grid">
             <div className="dashboard-map-container">
               {/* Pasar solo las parcelas activas al mapa */}
-              <Map parcelas={parcelasActivas} />
+              <Map parcelas={parcelasActivas} isRefreshing={isRefreshing} />
             </div>
 
             <div className="dashboard-cards-container">
               <div className="dashboard-cards-grid">
-                <Card title="Temperatura" value={sensorData.temperatura.toFixed(1)} unit="°C" loading={isLoading} />
-                <Card title="Humedad" value={sensorData.humedad.toFixed(1)} unit="%" loading={isLoading} />
-                <Card title="Lluvia" value={sensorData.lluvia.toFixed(1)} unit="mm" loading={isLoading} />
-                <Card title="Intensidad del Sol" value={sensorData.sol.toFixed(1)} unit="lux" loading={isLoading} />
+                <Card title="Temperatura" value={sensorData.temperatura.toFixed(1)} unit="°C" loading={isRefreshing} />
+                <Card title="Humedad" value={sensorData.humedad.toFixed(1)} unit="%" loading={isRefreshing} />
+                <Card title="Lluvia" value={sensorData.lluvia.toFixed(1)} unit="mm" loading={isRefreshing} />
+                <Card title="Intensidad del Sol" value={sensorData.sol.toFixed(1)} unit="lux" loading={isRefreshing} />
               </div>
 
               <div className="dashboard-status">
