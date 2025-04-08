@@ -1,4 +1,3 @@
-"use client"
 
 import { BrowserRouter as Router, Route, Routes, Navigate, useLocation } from "react-router-dom"
 import Login from "./Pages/Login"
@@ -44,7 +43,6 @@ const AppRoutes = () => {
 
   return (
     <Routes>
-      {/* Modificado para que siempre muestre el Login en la ruta principal */}
       <Route path="/" element={<Login />} />
       <Route path="/register" element={isAuthenticated ? <Navigate to="/dashboard" replace /> : <Register />} />
 
